@@ -13,40 +13,57 @@ public class App {
         Scanner scanner = new Scanner(System.in);
 
         while (true) {
+
             System.out.println("\nInventory System");
             System.out.println("1. Add Product");
             System.out.println("2. List Products");
-            System.out.println("3. Exit");
+            System.out.println("3. Add Stock");
+            System.out.println("4. Remove Stock");
+            System.out.println("5. Exit");
 
-            String choice = scanner.nextLine().trim();
+            String choice = scanner.nextLine();
 
             if (choice.equals("1")) {
+
                 System.out.print("Product name: ");
                 String name = scanner.nextLine();
 
                 System.out.print("Quantity: ");
-                String qtyText = scanner.nextLine();
+                int qty = Integer.parseInt(scanner.nextLine());
 
-                try {
-                    int qty = Integer.parseInt(qtyText);
-                    inventory.add(new Product(name, qty));
-                    System.out.println("Product added.");
-                } catch (NumberFormatException e) {
-                    System.out.println("Quantity must be a whole number.");
-                } catch (IllegalArgumentException e) {
-                    System.out.println("Error: " + e.getMessage());
-                }
+                inventory.add(new Product(name, qty));
+                System.out.println("Product added.");
 
             } else if (choice.equals("2")) {
-                if (inventory.isEmpty()) {
-                    System.out.println("No products yet.");
-                } else {
-                    for (Product p : inventory) {
-                        System.out.println(p);
-                    }
+
+                for (int i = 0; i < inventory.size(); i++) {
+                    System.out.println(i + ": " + inventory.get(i));
                 }
 
             } else if (choice.equals("3")) {
+
+                System.out.print("Product index: ");
+                int index = Integer.parseInt(scanner.nextLine());
+
+                System.out.print("Amount to add: ");
+                int amount = Integer.parseInt(scanner.nextLine());
+
+                inventory.get(index).addStock(amount);
+                System.out.println("Stock updated.");
+
+            } else if (choice.equals("4")) {
+
+                System.out.print("Product index: ");
+                int index = Integer.parseInt(scanner.nextLine());
+
+                System.out.print("Amount to remove: ");
+                int amount = Integer.parseInt(scanner.nextLine());
+
+                inventory.get(index).removeStock(amount);
+                System.out.println("Stock updated.");
+
+            } else if (choice.equals("5")) {
+
                 break;
 
             } else {
