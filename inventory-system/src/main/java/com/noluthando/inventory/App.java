@@ -13,13 +13,13 @@ public class App {
         Scanner scanner = new Scanner(System.in);
 
         while (true) {
-
             System.out.println("\nInventory System");
             System.out.println("1. Add Product");
             System.out.println("2. List Products");
             System.out.println("3. Add Stock");
             System.out.println("4. Remove Stock");
-            System.out.println("5. Exit");
+            System.out.println("5. Search Product");
+            System.out.println("6. Exit");
 
             String choice = scanner.nextLine();
 
@@ -29,10 +29,17 @@ public class App {
                 String name = scanner.nextLine();
 
                 System.out.print("Quantity: ");
-                int qty = Integer.parseInt(scanner.nextLine());
+                String qtyText = scanner.nextLine();
 
-                inventory.add(new Product(name, qty));
-                System.out.println("Product added.");
+                try {
+                    int qty = Integer.parseInt(qtyText);
+                    inventory.add(new Product(name, qty));
+                    System.out.println("Product added.");
+                } catch (NumberFormatException e) {
+                    System.out.println("Quantity must be a whole number.");
+                } catch (IllegalArgumentException e) {
+                    System.out.println("Error: " + e.getMessage());
+                }
 
             } else if (choice.equals("2")) {
 
@@ -51,7 +58,8 @@ public class App {
                 inventory.get(index).addStock(amount);
                 System.out.println("Stock updated.");
 
-            } else if (choice.equals("4")) {
+            }
+            else if (choice.equals("4")) {
 
                 System.out.print("Product index: ");
                 int index = Integer.parseInt(scanner.nextLine());
@@ -62,9 +70,26 @@ public class App {
                 inventory.get(index).removeStock(amount);
                 System.out.println("Stock updated.");
 
-            } else if (choice.equals("5")) {
+            } } else if (choice.equals("5")) {
 
-                break;
+            System.out.print("Enter product name to search: ");
+            String searchName = scanner.nextLine().trim().toLowerCase();
+
+            boolean found = false;
+
+            for (Product product : inventory) {
+                if (product.getName().toLowerCase().contains(searchName)) {
+                    System.out.println(product);
+                    found = true;
+                }
+            }
+
+            if (!found) {
+                System.out.println("No matching product found.");
+            }
+
+        } else if (choice.equals("6")) {
+            break;
 
             } else {
                 System.out.println("Invalid option");
